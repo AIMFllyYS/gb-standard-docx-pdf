@@ -1,0 +1,13 @@
+# Python caches and local test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+qa/
+preflight.json
+
+# Local office exports and temporary packaging files
+draft*.docx
+final*.docx
+final*.pdf
+*.tmp
+*.bak
