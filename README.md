@@ -2,7 +2,7 @@
 
 Package a Chinese manuscript as a professional, editable Word document and a matching fixed-layout PDF under the applicable current Chinese national or publishing-industry standards.
 
-> This branch and its `v0.1.1` release are the **no-shell variant**. The installable package contains no PowerShell, Bash, or other shell file. Word/WPS normalization and PDF export are documented as visible desktop steps in [`skill/scripts/export_office.md`](skill/scripts/export_office.md). Python helpers remain for explicit structural inspection and PDF rendering.
+> This branch and its `v0.1.2` release are the **no-shell variant**. The installable package contains no PowerShell, Bash, or other shell file. Word/WPS normalization and PDF export are documented as visible desktop steps in [`skill/scripts/export_office.md`](skill/scripts/export_office.md). Python helpers remain for explicit structural inspection and PDF rendering.
 
 This repository contains the Codex skill `gb-standard-docx-pdf`. It is designed for theses, academic papers, scientific and technical reports, data papers, Party/government official documents, institutional reports, competition submissions, acceptance materials, and other formal Chinese document workflows.
 
@@ -14,7 +14,8 @@ The skill routes a document to the correct standards profile before applying typ
 
 It provides guidance and helpers for:
 
-- document-family routing: official document, thesis, academic paper, technical report, data paper, or general formal report;
+- document-family routing: official document, thesis, academic paper, technical report, data paper, book-like institutional report, or concise formal report;
+- composition planning for 封面、题名页/扉页、目次、前言、致谢、后记 and related blocks, selected by document family rather than forced onto every PDF;
 - current-standard verification and a requirement matrix;
 - `GB/T 7714` reference and citation workflows;
 - figure numbering, figure captions, source notes, alternative text, table numbering, and rights evidence;
@@ -51,7 +52,8 @@ The source register was checked on **2026-08-18**. The skill requires a fresh st
 | Academic paper | Current `GB/T 7713.2`, target journal rules, and current `GB/T 7714` |
 | Scientific/technical report | Current `GB/T 7713.3`, contract/funder template, and current `GB/T 7714` |
 | Data paper | Current `GB/T 7713.4` plus repository/journal rules |
-| General formal report | Recipient template first; apply relevant standards selectively |
+| Bound institutional / book-like report | Recipient template first; book-like fallback; not a thesis or official-document claim |
+| Concise formal report | Recipient template first; apply relevant standards selectively |
 
 At the snapshot date, `GB/T 7714—2025` is the current reference standard and took effect on 2026-07-01. `GB/T 7714—2015` is obsolete. `GB/T 7713.1—2025` is the current thesis-writing standard and took effect on 2026-02-01. See [`skill/references/source-register.md`](skill/references/source-register.md) for official links and transition notes.
 
@@ -66,6 +68,8 @@ For academic illustrations and tables, the skill uses `CY/T 171—2019` and `CY/
 ├── CHANGELOG.md
 ├── LICENSE
 ├── RELEASE_NOTES_v0.1.0.md
+├── RELEASE_NOTES_v0.1.1.md
+├── RELEASE_NOTES_v0.1.2.md
 └── skill/
     ├── SKILL.md
     ├── agents/openai.yaml
@@ -101,7 +105,7 @@ The `.zip` and `.skill` release assets are equivalent ZIP containers. Use the ex
 
 1. Identify the document class, recipient template, target Word/WPS renderer, archival requirement, and rights boundary.
 2. Check the current status and implementation date of each applicable standard.
-3. Build a requirements matrix, citation ledger, figure ledger, and source/permission register.
+3. Build a composition plan (which of 封面、扉页、目次、前言、致谢、后记 and other blocks apply), plus a requirements matrix, citation ledger, figure ledger, and source/permission register.
 4. Select an explicit style profile. Do not silently combine official-document and poster/report conventions.
 5. Build one source DOCX with named styles, literal font mappings, real fields, inline images, and fixed table geometry.
 6. Normalize in the target office suite and save a new final DOCX.

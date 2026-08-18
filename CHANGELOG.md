@@ -2,6 +2,15 @@
 
 All notable changes to this skill are documented here.
 
+## [0.1.2] — 2026-08-19
+
+Composition-catalog release on the no-shell line.
+
+- Added `skill/references/component-catalog.md` as the single implementation source for 封面、题名页/扉页、版权页、辑要页、目次、前言、致谢、后记 and related blocks.
+- Added a composition-plan step so agents choose blocks by document family instead of applying one front-matter template to every PDF.
+- Split general reports into a book-like institutional fallback and a concise formal report; official-document elements stay isolated.
+- Kept the no-shell export boundary: Word/WPS normalization remains a visible desktop procedure.
+
 ## [0.1.1] — 2026-08-19
 
 No-shell compatibility release.

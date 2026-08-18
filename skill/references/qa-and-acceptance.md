@@ -78,7 +78,7 @@ For every page verify:
 - confidential/private content is absent or properly handled;
 - the final page ends intentionally.
 
-Inspect at 200%: cover/title pages, first body page, reference pages, dense tables, multi-image pages, landscape/section transitions, appendix starts, and the final page.
+Inspect at 200%: every front-matter page named in the composition plan (封面、题名页/扉页、目次, and others actually selected), first body page, reference pages, dense tables, multi-image pages, landscape/section transitions, appendix starts, and the final page. A page that is not in the plan must not appear; a planned 必备 page must appear.
 
 ## DOCX/PDF consistency
 
@@ -86,8 +86,8 @@ Reopen the normalized DOCX in the target suite after export and compare:
 
 - page count and order;
 - title/author/version/date;
-- front-matter/main-matter pagination;
-- chapter starts and TOC;
+- front-matter/main-matter pagination against the composition plan;
+- chapter starts and TOC when the plan includes 目次;
 - citation markers and reference list;
 - figure/table order, captions, source notes, and splits;
 - headers/footers/page numbers;
@@ -117,6 +117,8 @@ Authority and content
 - [ ] Document type and controlling template are identified
 - [ ] Applicable standards were status-checked and versioned
 - [ ] Requirement matrix has no unexplained conflict
+- [ ] Composition plan lists each block with status, authority, and catalog section
+- [ ] Final pages match the composition plan; unused book-like parts were not added
 - [ ] Meaning, claims, names, dates, numbers, and terminology are correct
 
 Citations, figures, and rights

@@ -22,7 +22,7 @@ Do not combine a strict compliance claim with a decorative cover, arbitrary card
 
 For theses and academic papers, preserve the supplied template's:
 
-- cover/title-page fields and declarations;
+- cover/title-page fields and declarations (implementation: [component-catalog.md](component-catalog.md));
 - page size, binding margin, mirror margins, section breaks, and orientation;
 - Chinese/Western/monospace/math fonts and their sizes;
 - title, heading, body, quotation, footnote, caption, table, equation, and bibliography styles;

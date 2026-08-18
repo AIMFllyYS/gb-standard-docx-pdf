@@ -11,3 +11,4 @@ final*.docx
 final*.pdf
 *.tmp
 *.bak
+dist/

@@ -41,7 +41,7 @@ Use plain Chinese for user-facing guidance, stable English filenames/identifiers
 
 ## Release procedure
 
-Use the branch convention `release/v<version>-<scope>` for release variants. The no-shell variant uses `release/v0.1.1-no-shell`.
+Use the branch convention `release/v<version>-<scope>` for release variants. The current no-shell line uses `release/v0.1.2-no-shell`.
 
 1. Update `CHANGELOG.md` and add release notes.
 2. Re-run the skill validator, script tests, and link checks.

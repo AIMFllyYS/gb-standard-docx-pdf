@@ -60,9 +60,13 @@ Use current `GB/T 7713.3`, current `GB/T 7714`, and the funder/client/agency rep
 
 Use current `GB/T 7713.4` together with repository/journal metadata and citation requirements. Verify dataset identifiers, versions, creators, dates, licenses, access conditions, methods, quality controls, and related publication links.
 
-### General formal report
+### Bound institutional / book-like report
 
-There is no universal national rule that fixes all fonts, sizes, margins, or chapter forms for every report. Use the recipient template. Where absent, declare a conservative fallback profile and selectively apply relevant standards for punctuation, numerals, citations, figures, tables, units, and archival format. Use wording such as `参照相关规范编排`, not `完全符合国家公文标准`.
+Use this route for a bound acceptance volume, competition book, or institutional print report when the user wants 封面、扉页、目次 or similar book-like parts. It is a declared `fallback` profile, not a national layout standard. Select blocks with the matrix in [manuscript-structure.md](manuscript-structure.md). Use wording such as `参照书刊体编排`, not `符合公文标准` or `学位论文国标认证`.
+
+### Concise formal report
+
+There is no universal national rule that fixes all fonts, sizes, margins, or chapter forms for every report. Use the recipient template. Where absent, declare a conservative fallback profile and selectively apply relevant standards for punctuation, numerals, citations, figures, tables, units, and archival format. Do not add academic or book-like front matter solely to appear “standard”. Use wording such as `参照相关规范编排`, not `完全符合国家公文标准`.
 
 ## Requirement matrix
 

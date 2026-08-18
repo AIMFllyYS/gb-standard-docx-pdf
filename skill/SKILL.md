@@ -37,7 +37,7 @@ Standards-based document packaging
 - [ ] 2. Verify applicable standards and create a requirements matrix
 - [ ] 3. Audit manuscript structure, citations, figures, tables, rights, and missing data
 - [ ] 4. Select or derive an explicit style profile
-- [ ] 5. Normalize text, numbering, citations, captions, tables, and cross-references
+- [ ] 5. Build the composition plan; normalize text, numbering, citations, captions, tables, and cross-references
 - [ ] 6. Build one source DOCX with named styles and stable OOXML
 - [ ] 7. Normalize in target Word/WPS and export the matching PDF
 - [ ] 8. Run DOCX/PDF structural preflight
@@ -76,7 +76,8 @@ Use the current document-family route:
 | Academic paper | Current `GB/T 7713.2`, target journal rules, and current `GB/T 7714` |
 | Scientific/technical report | Current `GB/T 7713.3`, contract/funder template, and current `GB/T 7714` |
 | Data paper | Current `GB/T 7713.4` plus repository/journal rules |
-| General formal report | Recipient template first; use declared, relevant standards selectively; never claim a nonexistent universal GB profile |
+| Bound institutional / book-like report | Recipient template first; use the 书刊体 fallback in `manuscript-structure.md`; never claim thesis or official-document compliance |
+| Concise formal report | Recipient template first; use declared, relevant standards selectively; do not add academic front matter to look “standard” |
 
 Apply `GB/T 15834` for Chinese punctuation and `GB/T 15835` for numerals when relevant. Use `CY/T 171` and `CY/T 170` as the detailed figure/table publishing references for academic publications and as declared guidance elsewhere.
 
@@ -102,7 +103,9 @@ If no controlling rule specifies a value, use the conservative fallback profile 
 
 ### 5. Normalize editorial structure
 
-Read [references/manuscript-structure.md](references/manuscript-structure.md) for the selected document class. Preserve logical hierarchy with real heading styles. Use automatic multilevel numbering, captions, cross-references, footnotes/endnotes, table of contents, and page fields where appropriate. Do not type dynamic numbers manually.
+Read [references/manuscript-structure.md](references/manuscript-structure.md) and produce the composition plan for this document class. Then read **only** the selected blocks in [references/component-catalog.md](references/component-catalog.md). Do not load every catalog section, and do not add 封面、扉页、目次、前言、致谢, or 后记 unless the plan includes them.
+
+Preserve logical hierarchy with real heading styles. Use automatic multilevel numbering, captions, cross-references, footnotes/endnotes, table of contents, and page fields where the plan requires them. Do not type dynamic numbers manually.
 
 For references, use the current applicable `GB/T 7714` edition and one consistent system—normally sequential numeric or author-year when permitted by the recipient. Verify each entry against the source itself. Include persistent identifiers and access dates when required; do not turn search-result snippets into references.
 
@@ -170,7 +173,8 @@ Otherwise continue with clearly recorded assumptions and conservative defaults.
 ## Resource routing
 
 - Applicability, precedence, current standard snapshot, and compliance wording: [references/standards-routing.md](references/standards-routing.md)
-- Document-family structure, punctuation, numerals, numbering, and semantic organization: [references/manuscript-structure.md](references/manuscript-structure.md)
+- Document-family structure, composition plan, and 选件矩阵: [references/manuscript-structure.md](references/manuscript-structure.md)
+- 封面、题名页/扉页、目次、前言、致谢、后记 and other block implementation: [references/component-catalog.md](references/component-catalog.md)
 - Citations, quotations, bibliography, figures, tables, source notes, permissions, and copyright: [references/citations-figures-and-rights.md](references/citations-figures-and-rights.md)
 - Fonts, sizes, page geometry, hierarchy, fallback profile, and accessibility: [references/typography-and-layout.md](references/typography-and-layout.md)
 - OOXML, Word/WPS compatibility, PDF export, font embedding, and optional PDF/A: [references/docx-pdf-production.md](references/docx-pdf-production.md)

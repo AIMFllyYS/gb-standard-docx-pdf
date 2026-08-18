@@ -4,29 +4,86 @@
 
 Packaging is not permission to rewrite the author's argument. Correct clear typographic/editorial defects, but surface substantive ambiguity, unsupported claims, missing sections, or inconsistent data for resolution. Maintain a change ledger when edits exceed mechanical normalization.
 
-## Document-family skeletons
+## Composition plan
 
-These are routing aids, not replacements for the current standard or recipient template.
+After the document class is locked, build this internal plan **before** generating pages. Then open only the matching sections in [component-catalog.md](component-catalog.md). Do not read the whole catalog, and do not add a block just to look more “national-standard”.
+
+```text
+block | 中文名 | 状态(必备/可选/有则必备/不用) | 权威(standard/recipient/fallback) | 另页? | 页码制度 | 参考章节
+```
+
+Selection order:
+
+1. Pages named by the recipient template or contract: include them; the catalog supplies only missing implementation detail.
+2. Pages the applicable current standard marks 必备: include them when no template contradicts with declared precedence.
+3. 可选 or 有则必备 pages: include only when the manuscript already has the content, the reader needs the block, or the user asked for it.
+4. Never invent seals, signatures, agency marks, document numbers, empty 致谢, or a 后记 with no text.
+
+Distinguish three easily confused blocks:
+
+- **序或前言** introduces how and why the document was prepared. It is not 引言.
+- **引言** starts the main matter. It is not 前言.
+- **后记** is not a `GB/T 7713` component. Use it only on the book-like institutional profile, and only with real closing text.
+
+## Choose the document family
+
+Use the route in [standards-routing.md](standards-routing.md). Split general reports as follows:
+
+- **书刊体机构报告** when the user asks for 封面/扉页/目录/前言/鸣谢/后记, or the deliverable is a bound institutional, competition, or acceptance volume. Label it `fallback`. Say `参照书刊体编排`, never `符合公文标准` or `学位论文国标认证`.
+- **简明正式报告** for a memo, one-issue brief, or short decision note. Do not add academic or book-like front matter solely to appear “standard”.
+
+## 选件矩阵
+
+Status is the default when no template speaks. `校模` / `按刊` / `按库` means the recipient file wins. Field lists live in the catalog, not here.
+
+| 板块 | 学位论文 | 学术论文 | 科技报告 | 数据论文 | 公文 | 书刊体机构报告 | 简明正式报告 |
+|---|---|---|---|---|---|---|---|
+| 封面 | 校模，通常必备 | 不用 | 必备 | 按刊/库 | 不用（走版头） | 默认纳入 | 不用，除非点名 |
+| 封二 | 校模 | 不用 | 可选 | 不用 | 不用 | 通常不用 | 不用 |
+| 题名页/扉页 | 校模，与封面分立 | 不用 | 可选；有则与封面一致 | 不用 | 不用 | 默认纳入 | 不用 |
+| 版权/声明 | 校模；不代签 | 不用 | 不用 | 按库 | 不用 | 仅当已有文本 | 不用 |
+| 辑要页 | 不用 | 不用 | 必备 | 不用 | 不用 | 不用 | 不用 |
+| 序或前言 | 校模少见 | 不用 | 可选，宜另页 | 不用 | 不用 | 有撰稿说明则纳入 | 不用 |
+| 摘要/关键词 | 中英常见必备 | 前置必备项目 | 摘要页可选 | 按刊/库 | 不用 | 可用内容提要 | 可用执行摘要 |
+| 目次 | 通常必备 | 不用 | 必备 | 不用 | 不用 | 默认纳入 | 仅较长报告 |
+| 图表清单/符号表 | 多则纳入 | 不用 | 多则纳入 | 按需 | 不用 | 多则纳入 | 按需 |
+| 引言 | 正文常有 | 一般应有 | 可选 | 按体裁 | 不用 | 按需 | 按需 |
+| 致谢 | 校模位置；不编造 | 有贡献则写 | 可选 | 按刊 | 不用 | 有对象或用户要求 | 不用 |
+| 后记 | 不用 | 不用 | 不用 | 不用 | 不用 | 有收束文字或用户要求 | 不用 |
+| 封底/书脊 | 校模 | 不用 | 封底可选 | 不用 | 不用（版记≠封底） | 可选 | 不用 |
+| 公文版头/主体/版记 | 不用 | 不用 | 不用 | 不用 | 按文种全套 | 不用 | 不用 |
+
+Body chapters (methods, results, discussion, conclusions) stay in the family notes below. They are not catalog pages.
+
+## Family notes
 
 ### Degree thesis/dissertation
 
-Typical components include cover/title page, originality/authorization statements, Chinese and English title/abstract/keywords, contents and lists, symbols/abbreviations, main chapters, references, appendices, acknowledgements, and author/research information. Use only the components required by the current university template and `GB/T 7713.1`; do not invent declarations or signatures.
+Follow the current university template and `GB/T 7713.1` for which of the matrix rows are actually submitted. Do not invent declaration text or signatures. Exact cover grids, statement wording, and binding marks are `recipient`.
 
 ### Academic paper
 
-Typical components include title, author/byline and affiliations, abstracts/keywords, classification/funding/author metadata where required, body, acknowledgements/declarations, references, appendices, and supplementary material. Apply `GB/T 7713.2` and the target journal's article-type rules.
+Apply `GB/T 7713.2` and the target journal. Front matter is usually 题名、作者信息、摘要、关键词、基金等 on the opening pages, not a separate 封面 or 目次. Include 致谢 only when there is a real contribution to record.
 
 ### Scientific/technical report
 
-Typical components include report identifier and distribution/security information where applicable, title and responsible organizations, abstract/keywords, contents/lists, scope/objectives, methods, results, discussion, conclusions/recommendations, references, appendices, and administrative metadata. Apply `GB/T 7713.3` and the client/funder contract.
+Apply `GB/T 7713.3` and the funder/client template. The matrix already marks 封面、辑要页、目次 as 必备. Keep identifiers, security markings, and performing-organization names only when they are real.
+
+### Data paper
+
+Apply `GB/T 7713.4` plus repository/journal metadata. Prefer the repository’s article shell over book-like front matter.
 
 ### Party/government official document
 
-Follow the actual document type and complete element order under current `GB/T 9704` and issuing-organ rules. Do not improvise official marks, numbers, addressees, seals, notes, copy recipients, or edition records.
+Use only the `GB/T 9704` element package in the catalog. Do not improvise official marks, numbers, addressees, seals, copy recipients, or edition records.
 
-### General formal report
+### 书刊体机构报告
 
-Derive a concise structure from the audience and purpose: title/metadata, executive summary, scope/background, evidence/method, findings, analysis, conclusions/recommendations, references, and appendices as needed. Do not add academic front matter solely to make a business or institutional report appear “standard”.
+Bound institutional volume. Default to 封面、题名页/扉页、目次, plus 前言/致谢/后记 only when content exists. This profile is `fallback`, not a national layout standard.
+
+### 简明正式报告
+
+Title/metadata, executive summary if needed, scope, evidence, findings, conclusions, references, appendices as needed. Do not import 封面、扉页、版权页, or 后记 to decorate a short report.
 
 ## Heading and numbering system
 
