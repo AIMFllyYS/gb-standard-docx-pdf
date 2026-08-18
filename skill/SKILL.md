@@ -116,17 +116,7 @@ Keep the authoring source separate from the target-suite-normalized final. Do no
 
 ### 7. Normalize and export
 
-On Windows, the included helper can save a compatibility-normalized DOCX and export the PDF in one office session:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/export_office.ps1 `
-  -InputDocx draft.docx `
-  -OutputDocx final.docx `
-  -OutputPdf final.pdf `
-  -Renderer Word
-```
-
-Use `-Renderer WPS` when WPS is the target. Use `Auto` only when the recipient has not named a suite. Export success is not layout proof.
+This no-shell release variant does not ship PowerShell, Bash, or another shell export command. Read [scripts/export_office.md](scripts/export_office.md) and use the recipient's visible Word or WPS desktop interface to save a new normalized DOCX and export the PDF from that exact reopened DOCX. Record the renderer/version and any compatibility warning. Export success is not layout proof.
 
 If long-term preservation is explicitly required, produce and validate the requested PDF/A conformance separately; ordinary “Save as PDF” output must not be called PDF/A without validation.
 

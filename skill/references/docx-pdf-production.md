@@ -92,7 +92,7 @@ Do not remove tracked changes/comments when the user requests a review copy. Pro
 6. Export PDF from this reopened normalized DOCX in the same suite.
 7. Freeze both files for QA.
 
-The included `export_office.ps1` automates save/export through WPS or Word COM. It does not refresh every field or prove visual correctness; inspect the document before and after automation.
+The no-shell package includes `scripts/export_office.md`, which documents the equivalent visible Word/WPS workflow. It intentionally performs no Office automation and cannot refresh fields or prove visual correctness by itself; inspect the document before and after manual normalization/export.
 
 ## PDF output
 

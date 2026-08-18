@@ -41,14 +41,18 @@ Use plain Chinese for user-facing guidance, stable English filenames/identifiers
 
 ## Release procedure
 
+Use the branch convention `release/v<version>-<scope>` for release variants. The no-shell variant uses `release/v0.1.1-no-shell`.
+
 1. Update `CHANGELOG.md` and add release notes.
 2. Re-run the skill validator, script tests, and link checks.
-3. Verify that `skill/` contains only installable skill files.
+3. Verify that `skill/` contains only installable skill files and that restricted shell extensions are absent.
 4. Create equivalent `.zip` and `.skill` containers from the same package bytes.
 5. Record SHA-256 for both assets.
 6. Tag a semantic version such as `v0.1.0`.
 7. Create the GitHub Release with the release notes and both assets.
 8. Download the published assets and compare their hashes to the local files.
+
+For a no-shell release, also confirm that the package contains no `.ps1`, `.sh`, `.bat`, `.cmd`, or other shell executor. Replace automation with a Markdown procedure that preserves the same-source export invariant and names the target Word/WPS renderer.
 
 ## Pull requests
 

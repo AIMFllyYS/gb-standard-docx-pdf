@@ -2,6 +2,17 @@
 
 All notable changes to this skill are documented here.
 
+## [0.1.1] — 2026-08-19
+
+No-shell compatibility release.
+
+- Added `release/v0.1.1-no-shell` as a dedicated release branch.
+- Removed the PowerShell Office exporter from the installable skill package.
+- Added `skill/scripts/export_office.md` with visible Word/WPS normalization and PDF-export instructions.
+- Preserved the same-source DOCX/PDF invariant, renderer recording, structural preflight, and full visual QA requirements.
+- Updated the skill UI metadata, README, production reference, and release documentation to explain the safe/no-shell boundary.
+- Verified that the installable package contains no PowerShell, Bash, batch, or command-shell file.
+
 ## [0.1.0] — 2026-08-19
 
 Initial open-source release.

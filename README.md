@@ -2,6 +2,8 @@
 
 Package a Chinese manuscript as a professional, editable Word document and a matching fixed-layout PDF under the applicable current Chinese national or publishing-industry standards.
 
+> This branch and its `v0.1.1` release are the **no-shell variant**. The installable package contains no PowerShell, Bash, or other shell file. Word/WPS normalization and PDF export are documented as visible desktop steps in [`skill/scripts/export_office.md`](skill/scripts/export_office.md). Python helpers remain for explicit structural inspection and PDF rendering.
+
 This repository contains the Codex skill `gb-standard-docx-pdf`. It is designed for theses, academic papers, scientific and technical reports, data papers, Party/government official documents, institutional reports, competition submissions, acceptance materials, and other formal Chinese document workflows.
 
 [Latest release](https://github.com/AIMFllyYS/gb-standard-docx-pdf/releases/latest) · [Source](https://github.com/AIMFllyYS/gb-standard-docx-pdf) · [Issues](https://github.com/AIMFllyYS/gb-standard-docx-pdf/issues)
@@ -108,19 +110,11 @@ The `.zip` and `.skill` release assets are equivalent ZIP containers. Use the ex
 
 ## Included helper scripts
 
-### Word/WPS export
+### Word/WPS export — no-shell workflow
 
-On Windows with Word or WPS COM automation available:
+This branch intentionally does not ship an Office automation command. Follow [`skill/scripts/export_office.md`](skill/scripts/export_office.md): open the draft in the recipient's Word or WPS desktop application, update fields, save a new normalized DOCX, close and reopen it, then export the PDF from that exact reopened DOCX. Record the renderer/version and inspect the resulting pair.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File skill/scripts/export_office.ps1 `
-  -InputDocx draft.docx `
-  -OutputDocx final.docx `
-  -OutputPdf final.pdf `
-  -Renderer Word
-```
-
-Use `-Renderer WPS` for WPS. Use `Auto` only when the recipient has not named a renderer.
+This preserves the same-source DOCX/PDF invariant while remaining acceptable to skill registries that reject `.ps1` or `.sh` files.
 
 ### Structural preflight
 
@@ -175,7 +169,7 @@ Do not say `国标认证`, `全面符合所有国标`, or `Word/WPS 完全兼容
 
 ## Development and release
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for standards updates, script tests, documentation changes, and release procedure. See [`CHANGELOG.md`](CHANGELOG.md) for version history.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for standards updates, script tests, documentation changes, branch naming, and release procedure. See [`CHANGELOG.md`](CHANGELOG.md) for version history.
 
 ## License
 
