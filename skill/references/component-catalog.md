@@ -1,301 +1,312 @@
-# 组成要素目录
+# Component catalog (组成要素目录)
 
-先读 [manuscript-structure.md](manuscript-structure.md)，生成组成计划，再**只打开本文件中入选板块**。不要通读全文，也不要把本文件当成每份 PDF 的强制清单。
+Contents:
 
-字段、分页、分节和域的实现细节只住在本文件。文种 × 板块的必备/可选/不用状态只住在 `manuscript-structure.md` 的选件矩阵。标准版本与链接见 [source-register.md](source-register.md)。著录格式见 [citations-figures-and-rights.md](citations-figures-and-rights.md)。字号、页边和正文字体见 [typography-and-layout.md](typography-and-layout.md)。
+- How to use
+- Reading navigation (目次 / 编号 / 页眉)
+- Page-numbering regimes (页码制度)
+- Cover (封面) · Inside front cover (封二) · Title page (题名页 / 扉页) · Copyright page and declarations (版权页/声明) · Report documentation page (辑要页)
+- Preface (序或前言) · Abstract page (摘要页) · Keywords (关键词) · TOC (目次) · Lists of figures and tables (插图和附表清单) · Symbols and abbreviations (符号和缩略语说明)
+- Introduction (引言) · References as a component (参考文献) · Appendix (附录) · Acknowledgements (致谢) · Author information and achievements (作者简介与成果) · Postscript (后记)
+- Index (索引) · Distribution list (发行列表) · Back cover (封三与封底)
+- Official-document element package (GB/T 9704 only, 公文要素包)
 
-权威标记：`standard` = 适用现行标准的可执行摘要；`recipient` = 校模/期刊/合同；`fallback` = 无更高权威时的编辑选择，不得写成国标强制。
+Read [manuscript-structure.md](manuscript-structure.md) first, produce the composition plan, then open **only the selected blocks in this file**. Do not read the whole catalog, and do not treat this file as a mandatory checklist for every PDF.
 
-## 如何使用
+Implementation details for fields, pagination, sectioning, and field codes live only in this file. The 必备/可选/不用 status of each block per document family lives only in the 选件矩阵 in `manuscript-structure.md`. Standard editions and links: see [source-register.md](source-register.md). Bibliographic format: see [citations-figures-and-rights.md](citations-figures-and-rights.md). Font sizes, margins, and body fonts: see [typography-and-layout.md](typography-and-layout.md).
 
-1. 用组成计划里的中文名跳到对应节。
-2. 先看「何时不选」。不选就停。
-3. 接收方模板已规定版式时，模板优先；本节只补模板没写清的分节、域和元数据一致性。
-4. 缺署名、缺声明正文、缺机关授权时，留空并标出，不要编造。
-5. 各节「适用」只是跳读摘要。与 [manuscript-structure.md](manuscript-structure.md) 选件矩阵冲突时，以矩阵为准。
+Authority markers: `standard` = actionable summary of the applicable current standard; `recipient` = 校模/journal/contract; `fallback` = editorial choice when no higher authority speaks; never present it as a national-standard mandate.
 
-## 阅读导航（目次 / 编号 / 页眉）
+## How to use
 
-国标文稿没有网页那种 `首页 > 章 > 节` 面包屑。读者路径用三件套：
+1. Jump to a section using the Chinese name from the composition plan.
+2. Read **When not to use** first. If the block is ruled out, stop.
+3. When the recipient template already fixes the layout, the template wins; each section here only fills in the sectioning, field codes, and metadata consistency the template left unspecified.
+4. When a signature, declaration text, or issuing-agency authorization is missing, leave it blank and flag it; never fabricate.
+5. The **Applies** line in each section is only a skim summary. On conflict with the 选件矩阵 in [manuscript-structure.md](manuscript-structure.md), the matrix wins.
 
-- **目次**：章条编号、标题、起始页码；用 `TOC` 域生成，见 [目次](#目次toc)。
-- **章节编号**：与标题样式绑定的多级列表，见 `manuscript-structure.md` 的标题规则。
-- **页眉章题**：正文节页眉显示当前章题（或校模规定的校名/文号）。封面、题名页、版权页默认无页眉。科技报告书脊见 [封三与封底](#封三与封底back-cover)。
+## Reading navigation (目次 / 编号 / 页眉)
 
-Agent 自己的路径是组成计划，不是印在页面上的面包屑。
+GB-standard documents have no web-style `首页 > 章 > 节` breadcrumb. The reader's path uses three devices:
 
-禁止：在每页顶部做网站式面包屑；用手工重复章号来冒充导航。
+- **目次**: chapter/section numbers, titles, and starting page numbers; generated with a `TOC` field, see [目次](#toc-目次).
+- **章节编号**: a multilevel list bound to heading styles, see the heading rules in `manuscript-structure.md`.
+- **页眉章题**: body-section headers show the current chapter title (or the school name/document number the 校模 requires). 封面, 题名页, and 版权页 carry no header by default. For the 科技报告 spine, see [封三与封底](#back-cover-封三与封底).
 
-## 页码制度
+The agent's own path is the composition plan, not a breadcrumb printed on the page.
 
-- 封面、封二、封三、封底通常**不编页码**（`recipient` 或 `standard` 另有规定时除外）。
-- 前置部分（题名页之后至正文之前）常用小写罗马数字 `i, ii, iii…`，或校模规定的另一种前置编号。
-- 正文首页起用阿拉伯数字 `1, 2, 3…`，其后附录、参考文献、致谢连续，除非校模要求附录另编。
-- 用分节实现两套页码，用 `PAGE` 域，禁止手打页码。
-- 目次收录的页码必须是更新域之后的真实页码。
-- 双面印刷时核对接订边、奇偶页和空白页；空白页由分节奇数页开始控制，不用空段落撑页。
+Do not: build website-style breadcrumbs at the top of every page; fake navigation by retyping chapter numbers by hand.
+
+## Page-numbering regimes (页码制度)
+
+- 封面、封二、封三、封底 usually **carry no page number** (unless `recipient` or `standard` rules otherwise).
+- Front matter (after the 题名页, before the body) usually uses lowercase Roman numerals `i, ii, iii…`, or another front-matter numbering the 校模 requires.
+- From the first body page, use Arabic numerals `1, 2, 3…`; 附录, 参考文献, and 致谢 continue the sequence, unless the 校模 requires the 附录 to be numbered separately.
+- Implement the two numbering systems with section breaks and the `PAGE` field; never type page numbers by hand.
+- Page numbers listed in the 目次 must be the real page numbers after a field update.
+- For duplex printing, check the binding edge, odd/even pages, and blank pages; blank pages come from odd-page section starts, not from padding with empty paragraphs.
 
 ---
 
-## 封面（cover）
+## Cover (封面)
 
-- **别名**：不要写成扉页或题名页。封面是外表面；题名页是书目信息页。
-- **作用**：标识并保护文本，给出密级、编号、题名、责任者等首屏信息。
-- **适用**：科技报告 `standard` 必备；学位论文 `recipient` 通常必备；书刊体机构报告 `fallback` 默认纳入；学术论文、公文、简明正式报告默认不用。
-- **权威**：科技报告按现行 `GB/T 7713.3`；学位论文以校模为准，`GB/T 7713.1` 管组成而不是某一校的封面网格；书刊体为 `fallback`。
+- **Alias**: do not call it 扉页 or 题名页. The 封面 is the outer surface; the 题名页 is the bibliographic-information page.
+- **Purpose**: identify and protect the text; give first-screen information such as 密级, 编号, 题名, and 责任者.
+- **Applies**: 科技报告 `standard` 必备; 学位论文 `recipient` usually 必备; 书刊体机构报告 `fallback` 纳入 by default; 学术论文, 公文, and 简明正式报告 are 不用 by default.
+- **Authority**: 科技报告 follows current `GB/T 7713.3`; for 学位论文 the 校模 controls — `GB/T 7713.1` governs composition, not one school's cover grid; 书刊体 is `fallback`.
 
-**字段（科技报告，`standard`）**
+**Fields (科技报告, `standard`)**
 
-- 密级：显著位置；印刷本宜右上角；按实际保密规定，无密级不编造。
-- 科技报告编号：管理机构分配的编号；多个编号并存时都可出现，彼此一致。
-- 题名与必要的其他题名信息。
-- 责任者、完成机构；完成机构与资助机构不同时宜同时出现。
-- 项目/课题名称与资助编号（有则必备）。
-- 提交或发布日期，宜 `YYYY-MM-DD`。
-- 出版项、ISBN/ISSN（有则）。
-- 发行限制、版权或免责声明可放封面或封二，不编造法律文本。
+- 密级: prominent position; top right corner preferred on the print copy; follow the actual secrecy rules — where there is no 密级, do not invent one.
+- 科技报告编号: the number assigned by the managing agency; when several numbers coexist, all may appear and must be mutually consistent.
+- 题名 and any necessary other title information.
+- 责任者 and 完成机构; when the performing organization differs from the funding organization, both should appear.
+- 项目/课题名称 and funding number (有则必备).
+- Submission or release date, preferably `YYYY-MM-DD`.
+- 出版项, ISBN/ISSN (有则).
+- 发行限制, copyright, or disclaimer statements may go on the 封面 or 封二; never fabricate legal text.
 
-**字段（学位论文，`recipient`）**
+**Fields (学位论文, `recipient`)**
 
-校模未提供时，记录缺口，不要发明校徽用法。共性项通常包括：学校名称、论文类型（博士/硕士等）、中文题名、英文题名、作者、学号、学科专业、指导教师、日期、密级、分类号。题名一般宜简明；具体字数以校模或 `GB/T 7713.1` 正式文本为准。
+When the 校模 provides nothing, record the gap; do not invent school-badge usage. Common items: school name, thesis type (博士/硕士 etc.), Chinese title, English title, author, student number, 学科专业, supervisor, date, 密级, 分类号. The title should generally be concise; the exact length follows the 校模 or the formal text of `GB/T 7713.1`.
 
-**字段（书刊体，`fallback`）**
+**Fields (书刊体, `fallback`)**
 
-正式题名、副题名（有则）、作者或团队、机构、版本或报告编号、日期、密级（有则）。不套用发文机关标志，不做成海报。
+正式题名, 副题名 (有则), author or team, organization, version or report number, date, 密级 (有则). Do not borrow 发文机关标志, and do not design it as a poster.
 
-- **分页**：独立节；不编页码；通常无页眉页脚。
-- **实现**：封面字段用表格或定义好的段落样式对齐，不用空格或空段堆版。校徽/标识仅在有权使用时嵌入。
-- **禁止**：用装饰海报冒充公文红头；无授权伪造机关标识、公章、密级、报告号；把封面和题名页合成一页却仍声称两者都有。
-- **何时不选**：期刊论文、一事一报/备忘录、真正的公文。
+- **Pagination**: its own section; no page number; usually no header or footer.
+- **Implementation**: align cover fields with a table or defined paragraph styles, not with spaces or stacked empty paragraphs. Embed school badges/logos only when authorized.
+- **Do not**: pass a decorative poster off as an official red-header document; forge agency logos, seals, 密级, or report numbers without authorization; merge the 封面 and 题名页 into one page while still claiming both exist.
+- **When not to use**: journal papers, one-issue briefs/memos, genuine official documents.
 
-## 封二（inside front cover）
+## Inside front cover (封二)
 
-- **别名**：封面内页。不是题名页。
-- **作用**：备注、发行限制、版权、处置说明等管理信息。
-- **适用**：科技报告可选；学位论文随校模；其余默认不用。
-- **权威**：`standard` / `recipient`。
-- **字段**：版权声明、发行范围、替换或作废说明、资助致谢短句、电子版格式说明。与封面已有信息保持一致。
-- **分页**：封面后一页；通常不编页码。
-- **实现**：独立节或与封面同一节但不进入目次。
-- **禁止**：把辑要页或授权书塞进封二充数。
-- **何时不选**：无额外管理信息时。
+- **Alias**: inside page of the 封面. Not the 题名页.
+- **Purpose**: administrative information such as remarks, distribution restrictions, copyright, and disposal notes.
+- **Applies**: 科技报告 可选; 学位论文 follows the 校模; everything else is 不用 by default.
+- **Authority**: `standard` / `recipient`.
+- **Fields**: copyright statement, distribution scope, replacement/invalidation notes, a short funding-acknowledgement sentence, electronic-format notes. Keep consistent with information already on the 封面.
+- **Pagination**: the page after the 封面; usually no page number.
+- **Implementation**: its own section, or the same section as the 封面 but excluded from the 目次.
+- **Do not**: stuff a 辑要页 or an authorization letter into the 封二 to fill it.
+- **When not to use**: when there is no extra administrative information.
 
-## 题名页 / 扉页（title page）
+## Title page (题名页 / 扉页)
 
-- **别名**：题名页是国标用词；扉页是通用叫法。不要叫封面。
-- **作用**：提供比封面更完整、可著录的书目信息。
-- **适用**：学位论文 `recipient` 常见且与封面分立；科技报告可选，有则与封面元数据一致；书刊体 `fallback` 默认纳入；学术论文、公文、简明报告不用。
-- **权威**：科技报告 `GB/T 7713.3`；学位论文校模 + `GB/T 7713.1`；书刊体 `fallback`。
+- **Alias**: 题名页 is the national-standard term; 扉页 is the common name. Never call it 封面.
+- **Purpose**: provide fuller, catalogable bibliographic information than the 封面.
+- **Applies**: 学位论文 `recipient`, common and separate from the 封面; 科技报告 可选 — when present, its metadata matches the 封面; 书刊体 `fallback` 纳入 by default; 学术论文, 公文, and 简明报告 are 不用.
+- **Authority**: 科技报告 `GB/T 7713.3`; 学位论文 校模 + `GB/T 7713.1`; 书刊体 `fallback`.
 
-**字段（科技报告，有则）**
+**Fields (科技报告, 有则)**
 
-密级、报告编号、报告类型、题名、责任者、完成机构、项目资助机构、项目/课题、备注、出版项。同一项在封面、题名页、辑要页出现时必须一致。
+密级, report number, report type, 题名, 责任者, 完成机构, funding organization, 项目/课题, remarks, 出版项. Any item that appears on the 封面, 题名页, and 辑要页 must be identical across all of them.
 
-**字段（学位论文 / 书刊体）**
+**Fields (学位论文 / 书刊体)**
 
-完整中文题名、英文题名（要求时）、副题名、作者、身份信息、导师或责任单位、机构、日期、版本。不重复贴大校徽来冒充第二张封面。
+Full Chinese title, English title (when required), subtitle, author, identity information, supervisor or responsible unit, organization, date, version. Do not paste a large school badge again to fake a second cover.
 
-- **分页**：另页；是否编入前置页码按校模，无规定则题名页可不入罗马页码或作为罗马页码起点，全文一致即可。
-- **实现**：独立节。字段用样式。不要手打“第 1 页”。
-- **禁止**：只做一张装饰封面并标注“含扉页”；封面与题名页题名不一致。
-- **何时不选**：期刊论文；用户只要单页标题的短报告；公文。
+- **Pagination**: separate page; whether it joins the front-matter numbering follows the 校模 — absent a rule, the 题名页 may stay outside the Roman numbering or serve as its starting page, as long as the whole document is consistent.
+- **Implementation**: its own section. Use styles for fields. Do not hand-type “第 1 页”.
+- **Do not**: make only a decorative cover and label it “含扉页”; let the 封面 and 题名页 titles disagree.
+- **When not to use**: journal papers; short reports where the user wants only a single title page; 公文.
 
-## 版权页与声明（copyright and declarations）
+## Copyright page and declarations (版权页/声明)
 
-- **别名**：原创性声明、使用授权书、诚信承诺书。不是致谢。
-- **作用**：权利与责任声明，供学位或仓储使用。
-- **适用**：学位论文 `recipient` 几乎总有；书刊体仅当用户提供声明文本；科技报告、学术论文、公文默认不用。
-- **权威**：`recipient`。不要发明学校法律文本。
-- **字段**：以校模原文为准。常见两块：原创性/诚信声明；使用授权。签名、日期留空或由权利人签署；Agent 不得代签、不得扫描他人签名、不得用生成签名。
-- **分页**：另页；多编入前置页码。匿名评阅稿按校模删除或遮盖姓名。
-- **实现**：保持模板换行和署名区。不要重排成宣传页。
-- **禁止**：伪造签名；把网上下载的他校声明改名套用却声称“按本校模板”。
-- **何时不选**：没有授权文本，且不是学位论文提交件。
+- **Alias**: 原创性声明, 使用授权书, 诚信承诺书. Not 致谢.
+- **Purpose**: statements of rights and responsibilities, for degree or repository use.
+- **Applies**: 学位论文 `recipient`, almost always present; 书刊体 only when the user supplies declaration text; 科技报告, 学术论文, and 公文 are 不用 by default.
+- **Authority**: `recipient`. Never invent a school's legal text.
+- **Fields**: follow the 校模 original wording. Two common blocks: 原创性/诚信声明; 使用授权. Leave signature and date blank or let the rights holder sign; the agent must never sign on anyone's behalf, scan someone else's signature, or use a generated signature.
+- **Pagination**: separate page; usually included in front-matter numbering. For anonymous-review copies, delete or mask names as the 校模 requires.
+- **Implementation**: keep the template's line breaks and signature areas. Do not reflow it into a publicity page.
+- **Do not**: forge signatures; download another school's declaration, rename it, and claim it follows “本校模板”.
+- **When not to use**: no authorization text exists, and the document is not a thesis submission.
 
-## 辑要页（report documentation page）
+## Report documentation page (辑要页)
 
-- **别名**：基本信息表、文档控制页、report documentation page。不是摘要页的别名，但常含摘要和关键词。
-- **作用**：用固定栏目著录科技报告的描述元数据与管理元数据，便于收录和检索。
-- **适用**：科技报告 `standard` **必备**。其他文种不用。
-- **权威**：`GB/T 7713.3`。
-- **字段**：与封面/题名页一致的题名、责任者、完成机构、编号、密级、日期；摘要；关键词；页数或其他控制项以合同或标准附录栏目为准。缺正式附录样张时，用表格列出上述必备元数据，并在符合性说明中写“辑要页按合同/标准栏目组织，未复制标准附录图”。
-- **分页**：另页；前置页码。
-- **实现**：用固定宽度表格，栏目名是标签不是正文标题。不要用散文代替栏目。
-- **禁止**：用一段摘要冒充辑要页；漏掉报告编号或密级栏目（无密级则明确“公开”或校模用语，不留错栏目）。
-- **何时不选**：非科技报告。
+- **Alias**: 基本信息表, 文档控制页, report documentation page. Not another name for the 摘要页, though it often contains the abstract and keywords.
+- **Purpose**: record the descriptive and administrative metadata of a 科技报告 in fixed fields, for collection and retrieval.
+- **Applies**: 科技报告 `standard` **必备**. All other families are 不用.
+- **Authority**: `GB/T 7713.3`.
+- **Fields**: 题名, 责任者, 完成机构, 编号, 密级, and date consistent with the 封面/题名页; 摘要; 关键词; page count or other control items per the contract or the standard's annex fields. When no formal annex template is available, list the required metadata above in a table and state in the conformance note “辑要页按合同/标准栏目组织，未复制标准附录图”.
+- **Pagination**: separate page; front-matter numbering.
+- **Implementation**: use a fixed-width table; field names are labels, not body headings. Do not replace the fields with prose.
+- **Do not**: pass a single abstract paragraph off as a 辑要页; omit the report-number or 密级 fields (when there is no 密级, state “公开” or the 校模 wording explicitly instead of leaving a wrong field).
+- **When not to use**: anything that is not a 科技报告.
 
-## 序或前言（preface）
+## Preface (序或前言)
 
-- **别名**：序、前言。**不是引言**，也不是后记。
-- **作用**：说明报告为何编写、如何使用、体例和资助背景，不展开研究过程。
-- **适用**：科技报告可选，宜另页；书刊体在确有撰稿说明时纳入；学位论文少见，听校模；学术论文、公文、简明报告不用。
-- **权威**：科技报告 `standard`；书刊体 `fallback`。
-- **字段/内容**：编写目的、读者、与其他分册/版本的关系、体例说明、资助。不写研究结果和结论。
-- **分页**：另页；前置页码；可入目次。
-- **实现**：标题用非正文层级或“前言”专用样式，避免占用“第 1 章”。
-- **禁止**：把第一章引言改名为前言；用空泛感谢段代替前言（感谢走致谢）。
-- **何时不选**：没有独立于引言的说明文字。
+- **Alias**: 序, 前言. **Not 引言**, and not 后记.
+- **Purpose**: explain why the report was written, how to use it, its conventions, and its funding background; does not expand the research process.
+- **Applies**: 科技报告 可选, preferably on its own page; 书刊体 includes it when genuine preparatory notes exist; rare in 学位论文 — follow the 校模; 学术论文, 公文, and 简明报告 are 不用.
+- **Authority**: 科技报告 `standard`; 书刊体 `fallback`.
+- **Fields/content**: purpose of writing, readership, relation to other volumes/editions, notes on conventions, funding. No research results or conclusions.
+- **Pagination**: separate page; front-matter numbering; may enter the 目次.
+- **Implementation**: style the heading with a non-body level or a dedicated “前言” style, so it does not occupy “第 1 章”.
+- **Do not**: rename the first chapter's 引言 as 前言; substitute a vague thank-you paragraph for the 前言 (thanks belong in 致谢).
+- **When not to use**: there is no explanatory text independent of the 引言.
 
-## 摘要页（abstract page）
+## Abstract page (摘要页)
 
-- **别名**：中文摘要、外文摘要、内容提要。学术论文里常是首页前置项目，不一定单独成页。
-- **作用**：不读全文也能得到目的、方法、结果、结论。
-- **适用**：学位论文通常中英都要；学术论文应有摘要；科技报告摘要页可选；书刊体可用内容提要；简明报告可用执行摘要，不套学术摘要字数；公文不用。
-- **权威**：学术论文 `GB/T 7713.2` + `GB/T 6447`；学位论文 `recipient`；其余按文种。
-- **字段**：摘要正文；学术论文还宜有外文摘要。报道性摘要一般约 400 字、报道/指示性约 300 字、指示性约 150 字（`GB/T 7713.2`，按成果量调整）。不要在摘要里用图表编号或非公知缩略语而不解释。
-- **分页**：学位论文中英摘要常各页或连续前置页；期刊论文接在作者信息之后。
-- **实现**：摘要不是“第 0 章”。多数校模规定摘要**不入目次**。
-- **禁止**：把引言压缩一遍当成摘要；为凑字数写空话。
-- **何时不选**：无独立摘要要求的短函、公文。
+- **Alias**: 中文摘要, 外文摘要, 内容提要. In an 学术论文 it is often a front item on the opening page, not necessarily a separate page.
+- **Purpose**: convey purpose, methods, results, and conclusions without reading the full text.
+- **Applies**: 学位论文 usually needs both Chinese and English abstracts; an 学术论文 should have an abstract; the 科技报告 摘要页 is 可选; 书刊体 may use a 内容提要; a 简明报告 may use an executive summary without borrowing academic abstract lengths; 公文 is 不用.
+- **Authority**: 学术论文 `GB/T 7713.2` + `GB/T 6447`; 学位论文 `recipient`; the rest follow the document family.
+- **Fields**: the abstract body; an 学术论文 should also have a foreign-language abstract. Informative abstracts run about 400 characters, informative/indicative about 300, indicative about 150 (`GB/T 7713.2`; adjust to the volume of results). Do not use figure/table numbers or non-standard abbreviations in the abstract without explanation.
+- **Pagination**: in a 学位论文 the Chinese and English abstracts often each take a page or run as consecutive front-matter pages; in a journal paper the abstract follows the author information.
+- **Implementation**: the abstract is not “第 0 章”. Most 校模 keep the abstract **out of the 目次**.
+- **Do not**: compress the 引言 and call it an abstract; pad with empty words to reach a length.
+- **When not to use**: short letters and 公文 with no standalone abstract requirement.
 
-## 关键词（keywords）
+## Keywords (关键词)
 
-- **别名**：主题词。不是目次。
-- **作用**：检索用词。
-- **适用**：学术论文应有；学位论文通常有；科技报告常与摘要页或辑要页同现；其他按需。
-- **权威**：学术论文 `GB/T 7713.2`、`CY/T 173`；其余 `recipient` / `fallback`。
-- **字段**：每篇以 3–8 个为宜；中英文对应；不用“方法”“研究”这类过泛词。
-- **分页**：紧随摘要，一般不单独成章。
-- **实现**：标签“关键词：”后用接收方规定的分隔符（分号或空格），全文一致。
-- **禁止**：把章节标题整句当成关键词。
-- **何时不选**：简明内部备忘录未要求检索元数据时。
+- **Alias**: 主题词. Not the 目次.
+- **Purpose**: terms for retrieval.
+- **Applies**: an 学术论文 should have them; a 学位论文 usually has them; a 科技报告 often carries them together with the 摘要页 or 辑要页; others as needed.
+- **Authority**: 学术论文 `GB/T 7713.2`, `CY/T 173`; the rest `recipient` / `fallback`.
+- **Fields**: 3–8 per document is advisable; Chinese and English correspond; avoid overly broad words like “方法” or “研究”.
+- **Pagination**: immediately after the abstract; generally not a separate chapter.
+- **Implementation**: after the label “关键词：”, use the separator the recipient specifies (semicolon or space), consistently throughout.
+- **Do not**: lift a whole chapter-heading sentence as a keyword.
+- **When not to use**: a concise internal memo that does not require retrieval metadata.
 
-## 目次（TOC）
+## TOC (目次)
 
-- **别名**：目录。科技报告标准用语是目次。
-- **作用**：章条编号、标题、起始页码的顺序列表，属于结构元数据。
-- **适用**：科技报告 `standard` **必备**；学位论文通常必备；书刊体默认纳入；简明报告仅当篇幅长、读者需要检索时；学术论文和公文不用。
-- **权威**：科技报告 `GB/T 7713.3`；学位论文 `recipient`；书刊体 `fallback`。
-- **字段**：章/条编号、标题、起始页码。收录范围以校模为准；无规定时：正文标题（通常到三级）、参考文献、附录、致谢；通常**不包括**封面、声明页、中英文摘要。图表多时另做清单，不要把所有图题堆进目次。
-- **分页**：另页；前置页码。目次本身一般不在目次中出现。
-- **实现**：Word/WPS 的 `TOC` 域，基于标题大纲级别。前导符、缩进随标题级别。更新域后再导出。PDF 书签与目次层级一致。
-- **禁止**：手打页码；目次与正文标题不一致；用网页面包屑代替目次。
-- **何时不选**：一两页的短文、期刊论文、公文。
+- **Alias**: 目录. The standard term for 科技报告 is 目次.
+- **Purpose**: an ordered list of chapter/section numbers, titles, and starting page numbers; structural metadata.
+- **Applies**: 科技报告 `standard` **必备**; 学位论文 usually 必备; 书刊体 纳入 by default; 简明报告 only when it is long and readers need retrieval; 学术论文 and 公文 are 不用.
+- **Authority**: 科技报告 `GB/T 7713.3`; 学位论文 `recipient`; 书刊体 `fallback`.
+- **Fields**: chapter/section number, title, starting page number. Coverage follows the 校模; absent a rule: body headings (usually to level three), 参考文献, 附录, 致谢; usually **excluding** the 封面, declaration pages, and Chinese/English abstracts. When figures and tables are many, make separate lists; do not pile every figure caption into the 目次.
+- **Pagination**: separate page; front-matter numbering. The 目次 itself generally does not appear in the 目次.
+- **Implementation**: the Word/WPS `TOC` field, based on heading outline levels. Leader dots and indentation follow the heading level. Update fields before export. PDF bookmarks match the 目次 hierarchy.
+- **Do not**: hand-type page numbers; let the 目次 disagree with body headings; substitute a web breadcrumb for the 目次.
+- **When not to use**: one- or two-page shorts, journal papers, 公文.
 
-## 插图和附表清单（lists of figures and tables）
+## Lists of figures and tables (插图和附表清单)
 
-- **别名**：图清单、表清单、图表目录。
-- **作用**：按编号列出图题/表题和页码。
-- **适用**：科技报告、学位论文、书刊体在图表较多时纳入；学术论文不用单独清单。
-- **权威**：`standard` / `recipient` / `fallback`。
-- **字段**：图 x / 表 x、题名、页码。与正文题名逐字一致。
-- **分页**：目次之后另页，或校模允许接在目次后。
-- **实现**：用题注域 + 图表目录域，不用手抄。
-- **禁止**：清单有而正文无，或正文有编号图而清单纯漏。
-- **何时不选**：图/表很少，目次已足够定位。
+- **Alias**: 图清单, 表清单, 图表目录.
+- **Purpose**: list figure/table captions and page numbers by their numbers.
+- **Applies**: 科技报告, 学位论文, and 书刊体 include them when figures and tables are numerous; standalone lists are 不用 for 学术论文.
+- **Authority**: `standard` / `recipient` / `fallback`.
+- **Fields**: 图 x / 表 x, caption, page number. Captions must match the body word for word.
+- **Pagination**: a separate page after the 目次, or directly following it when the 校模 allows.
+- **Implementation**: use caption fields plus table-of-figures fields, not manual copying.
+- **Do not**: list an entry the body lacks, or leave a numbered body figure out of the list.
+- **When not to use**: very few figures/tables, and the 目次 already locates everything.
 
-## 符号和缩略语说明（symbols and abbreviations）
+## Symbols and abbreviations (符号和缩略语说明)
 
-- **别名**：符号表、缩略语表。
-- **作用**：集中定义全文符号、单位、缩略语。
-- **适用**：符号或缩略语较多时；否则正文首次出现时定义即可。
-- **权威**：`recipient` / `fallback`；量和单位仍遵守适用的 `GB 3100/3101/3102` 等，细节不在本节展开。
-- **字段**：符号或缩略语、含义、单位（有则）。排序按校模（字母表或出现序）。
-- **分页**：前置另页，或作为正文前最后一页。
-- **实现**：固定宽度表。
-- **禁止**：表中符号与正文不一致。
-- **何时不选**：符号很少。
+- **Alias**: 符号表, 缩略语表.
+- **Purpose**: define the document's symbols, units, and abbreviations in one place.
+- **Applies**: when symbols or abbreviations are numerous; otherwise defining each at first use in the body is enough.
+- **Authority**: `recipient` / `fallback`; quantities and units still follow the applicable `GB 3100/3101/3102` etc., whose details are not expanded here.
+- **Fields**: symbol or abbreviation, meaning, unit (有则). Ordering follows the 校模 (alphabetical or order of appearance).
+- **Pagination**: a separate front-matter page, or the last page before the body.
+- **Implementation**: fixed-width table.
+- **Do not**: let a symbol in the table disagree with the body.
+- **When not to use**: very few symbols.
 
-## 引言（introduction）
+## Introduction (引言)
 
-- **别名**：绪论。**不是前言，不是摘要。**
-- **作用**：进入研究或报告主体：背景、问题、范围、目的。科技报告中引言可选；学术论文一般应有。
-- **适用**：见选件矩阵。本节只处理它和前言的边界，不写学科写法。
-- **权威**：各文种正文规则；分页 `recipient` / `fallback`。
-- **分页**：正文节起点，阿拉伯页码从这里或校模指定的“第 1 章”开始。
-- **实现**：用 Heading 1。不要和“前言”同级混用两个第 1 章。
-- **禁止**：把前言内容（体例、致谢、分册说明）写进引言而不改组成计划。
-- **何时不选**：公文；无引言体裁的极短通知。
+- **Alias**: 绪论. **Not 前言, not 摘要.**
+- **Purpose**: enter the research or report body: background, problem, scope, purpose. 可选 in a 科技报告; an 学术论文 should generally have one.
+- **Applies**: see the 选件矩阵. This section only handles its boundary with the 前言; it does not prescribe disciplinary writing.
+- **Authority**: the body rules of each document family; pagination `recipient` / `fallback`.
+- **Pagination**: start of the body section; Arabic page numbers begin here or at the 校模-designated “第 1 章”.
+- **Implementation**: use Heading 1. Do not mix 引言 and 前言 at the same level as two different 第 1 章.
+- **Do not**: move 前言 content (conventions, acknowledgements, volume notes) into the 引言 without updating the composition plan.
+- **When not to use**: 公文; extremely short notices with no 引言 genre.
 
-## 参考文献（references as a component）
+## References as a component (参考文献)
 
-著录项目和标引法只住在 [citations-figures-and-rights.md](citations-figures-and-rights.md)。本节只管它作为板块的位置。
+Bibliographic items and the citation system live only in [citations-figures-and-rights.md](citations-figures-and-rights.md). This section covers only its position as a block.
 
-- **适用**：有引文则有则必备；阅读型书目仅当接收方允许。
-- **分页**：正文结束后另页或连续；通常入目次；页码续正文。
-- **实现**：标题不占用研究章号（用 Heading 1 但不编号，或校模的“参考文献”样式）。
-- **禁止**：在本节重复写 7714 格式。
-- **何时不选**：全文无外部引用且接收方不要求书目。
+- **Applies**: 有则必备 whenever citations exist; a reading-type bibliography only when the recipient permits it.
+- **Pagination**: a separate page or continuous after the body ends; usually enters the 目次; page numbers continue from the body.
+- **Implementation**: the heading does not occupy a research chapter number (use Heading 1 unnumbered, or the 校模 “参考文献” style).
+- **Do not**: repeat 7714 format rules in this section.
+- **When not to use**: the whole document has no external citations and the recipient requires no bibliography.
 
-## 附录（appendix）
+## Appendix (附录)
 
-- **适用**：有则必备。
-- **分页**：参考文献之后或校模规定位置；入目次；编号附录 A、B… 或校模形式。
-- **实现**：每个附录用标题样式，图表编号可随附录（如图 A.1）。
-- **禁止**：把本应在正文的核心论证整个挪到附录来“减肥”却仍在正文下结论。
-- **何时不选**：没有补充材料。
+- **Applies**: 有则必备.
+- **Pagination**: after the 参考文献 or at the 校模-designated position; enters the 目次; numbered 附录 A, B… or the 校模 form.
+- **Implementation**: give each appendix a heading style; figure/table numbers may follow the appendix (e.g. 图 A.1).
+- **Do not**: move a core argument that belongs in the body wholesale into an appendix to “slim down” while still drawing conclusions in the body.
+- **When not to use**: no supplementary material.
 
-## 致谢（acknowledgements）
+## Acknowledgements (致谢)
 
-- **别名**：鸣谢。不是前言，不是后记，不是版权声明。
-- **作用**：感谢对研究或文本有过实际帮助的组织和个人。
-- **适用**：学术论文在确有贡献时写；科技报告可选；学位论文位置听校模（文前或文后）；书刊体仅当用户要求或确有感谢对象；简明报告、公文不用。
-- **权威**：`GB/T 7713.2` / `GB/T 7713.3` 要求客观、真实、措辞恰当；对象类型包括资助、协助者、建议者、转载授权等（`standard`）。位置 `recipient`。
-- **字段/内容**：具体对象与帮助类型。不写研究结果，不抬高未验证的贡献。
-- **分页**：按校模；无规定时科技报告可在前置，学位论文多见文后、参考文献或附录之后。匿名评阅稿按校模删除。
-- **实现**：单独标题；可入目次。不要放进页脚。
-- **禁止**：编造资助号或专家名单；把致谢写成抒情后记。
-- **何时不选**：没有真实感谢对象；评阅要求隐去致谢。
+- **Alias**: 鸣谢. Not 前言, not 后记, not a copyright statement.
+- **Purpose**: thank organizations and individuals who actually helped the research or the text.
+- **Applies**: an 学术论文 includes it when there is a genuine contribution; 科技报告 可选; in a 学位论文 the position follows the 校模 (front or back); 书刊体 only when the user asks or a real object of thanks exists; 简明报告 and 公文 are 不用.
+- **Authority**: `GB/T 7713.2` / `GB/T 7713.3` require objectivity, truthfulness, and appropriate wording; object types include funders, helpers, advisors, and reprint permissions (`standard`). Position is `recipient`.
+- **Fields/content**: the specific parties and the type of help. No research results; do not inflate unverified contributions.
+- **Pagination**: per the 校模; absent a rule, a 科技报告 may place it in front matter, and a 学位论文 most often places it at the back, after the 参考文献 or 附录. Delete it from anonymous-review copies as the 校模 requires.
+- **Implementation**: its own heading; may enter the 目次. Do not put it in the footer.
+- **Do not**: fabricate grant numbers or expert lists; write the 致谢 as a lyrical 后记.
+- **When not to use**: no real object of thanks; review rules require removing acknowledgements.
 
-## 作者简介与成果（author information）
+## Author information and achievements (作者简介与成果)
 
-- **别名**：简历、攻读学位期间成果。
-- **适用**：学位论文 `recipient` 常见；其他文种不用，除非期刊要作者小传。
-- **权威**：`recipient`。
-- **字段**：校模栏目。只写可核验的教育/工作/成果，不编造论文与获奖。
-- **分页**：文后另页；是否入目次听校模。
-- **禁止**：把未发表成果写成已发表。
-- **何时不选**：非学位论文且期刊未要求。
+- **Alias**: 简历, 攻读学位期间成果.
+- **Applies**: common in 学位论文 (`recipient`); other families are 不用, unless a journal asks for an author bio.
+- **Authority**: `recipient`.
+- **Fields**: the 校模 fields. Record only verifiable education/work/achievements; never fabricate papers or awards.
+- **Pagination**: a separate page at the back; whether it enters the 目次 follows the 校模.
+- **Do not**: present unpublished results as published.
+- **When not to use**: not a 学位论文, and the journal did not ask.
 
-## 后记（postscript）
+## Postscript (后记)
 
-- **别名**：跋。国标 `GB/T 7713` 系列**没有**后记这一组成要素。
-- **作用**：书刊体里作者在正文结束后的收束、过程说明或阅读建议。
-- **适用**：仅书刊体 `fallback`，且用户要求或文稿已有独立收束文字。学位论文、科技报告、学术论文、公文、简明报告默认不用。科技报告结尾用附录/索引/封底，不要改名后记。
-- **权威**：`fallback`。符合性说明须写“后记为书刊体编辑选择，不是国标必备项”。
-- **内容**：与前言对位：前言讲如何读，后记讲完成后的说明。不重复结论章。
-- **分页**：文后另页；是否入目次在组成计划里写明。
-- **禁止**：无内容时留“后记”空章；用后记代替致谢或结论。
-- **何时不选**：绝大多数国标文种。
+- **Alias**: 跋. The `GB/T 7713` series has **no** such component as 后记.
+- **Purpose**: in 书刊体, the author's closing words after the body — process notes or reading suggestions.
+- **Applies**: 书刊体 `fallback` only, and only when the user asks or the manuscript already has standalone closing text. 学位论文, 科技报告, 学术论文, 公文, and 简明报告 are 不用 by default. Close a 科技报告 with 附录/索引/封底 instead of renaming anything 后记.
+- **Authority**: `fallback`. The conformance note must state “后记为书刊体编辑选择，不是国标必备项”.
+- **Content**: counterparts the 前言 — the 前言 explains how to read; the 后记 explains after completion. Do not repeat the conclusions chapter.
+- **Pagination**: a separate page at the back; whether it enters the 目次 is recorded in the composition plan.
+- **Do not**: leave an empty “后记” chapter with no content; use a 后记 in place of 致谢 or conclusions.
+- **When not to use**: the vast majority of GB document families.
 
-## 索引（index）
+## Index (索引)
 
-- **适用**：科技报告可选；学位论文仅校模要求时。
-- **权威**：`standard` / `recipient`。
-- **实现**：有索引时用域或可更新的索引工具，手抄索引必须在改页后重核。
-- **何时不选**：中短篇报告。
+- **Applies**: 科技报告 可选; 学位论文 only when the 校模 requires it.
+- **Authority**: `standard` / `recipient`.
+- **Implementation**: when an index exists, use fields or an updatable indexing tool; a hand-copied index must be rechecked after any repagination.
+- **When not to use**: short and medium reports.
 
-## 发行列表（distribution list）
+## Distribution list (发行列表)
 
-- **适用**：科技报告在需要发行控制时可选。
-- **权威**：`standard` / `recipient`。
-- **字段**：分发单位、份数、密级控制。只使用授权名单。
-- **何时不选**：公开无控制发行。
+- **Applies**: 科技报告 可选 when distribution control is needed.
+- **Authority**: `standard` / `recipient`.
+- **Fields**: receiving units, copy counts, 密级 control. Use only authorized lists.
+- **When not to use**: public, uncontrolled distribution.
 
-## 封三与封底（back cover）
+## Back cover (封三与封底)
 
-- **别名**：封底、封三。公文的版记不是封底。
-- **作用**：保护文本；可重复编号、出版项或书脊信息。
-- **适用**：科技报告封底可选；学位论文随装订；书刊体可选；公文不用此结构。
-- **权威**：科技报告 `standard`；书脊规则在需要时参考 `GB/T 11668`（`standard`，仅当确有书脊）。
-- **字段**：与封面一致的短题名、编号、出版项。书脊：题名与责任者，厚度足够才做。
-- **分页**：不编页码。
-- **禁止**：把版记、印章区画在封底冒充公文。
-- **何时不选**：电子短文、期刊论文。
+- **Alias**: 封底, 封三. The 公文 版记 is not a 封底.
+- **Purpose**: protect the text; may repeat the number, 出版项, or spine information.
+- **Applies**: 科技报告 封底 可选; 学位论文 follows binding; 书刊体 可选; 公文 is 不用 for this structure.
+- **Authority**: 科技报告 `standard`; spine rules, when needed, refer to `GB/T 11668` (`standard`, only when a spine genuinely exists).
+- **Fields**: short title, number, and 出版项 consistent with the 封面. Spine: title and 责任者, only when thickness suffices.
+- **Pagination**: no page number.
+- **Do not**: draw 版记 or seal areas on the back cover to fake an official document.
+- **When not to use**: electronic shorts, journal papers.
 
 ---
 
-## 公文要素包（仅 GB/T 9704）
+## Official-document element package (GB/T 9704 only, 公文要素包)
 
-只用于真实党政公文或用户明确要求按公文格式。不要把下面任何一项搬进学位论文、科技报告或书刊体。
+Use only for a genuine Party/government official document or an explicit user request for the official-document format. Do not move any item below into a 学位论文, 科技报告, or 书刊体.
 
-版心几何、字体字号的数值只住在 [typography-and-layout.md](typography-and-layout.md) 的公文剖面。本节只管要素身份和顺序。
+Numeric values for type-area geometry and fonts/sizes live only in the 公文 profile of [typography-and-layout.md](typography-and-layout.md). This section covers only element identity and order.
 
-**版头**：份号、密级和保密期限、紧急程度、发文机关标志、发文字号、签发人、红色分隔线。  
-**主体**：标题、主送机关、正文、附件说明、发文机关署名、成文日期、印章、附注、附件。  
-**版记**：抄送机关、印发机关和印发日期、分隔线。  
-**版心外**：页码（标准规定的位置与一字线形式，按正式文本和机关细则）。
+**版头**: 份号, 密级和保密期限, 紧急程度, 发文机关标志, 发文字号, 签发人, red separator line.  
+**主体**: 标题, 主送机关, 正文, 附件说明, 发文机关署名, 成文日期, 印章, 附注, 附件.  
+**版记**: 抄送机关, 印发机关和印发日期, separator lines.  
+**版心外**: page number (position and 一字线 form per the standard's formal text and the issuing agency's detailed rules).
 
-- **权威**：现行 `GB/T 9704` + 发文机关细则。
-- **禁止**：无发文权限而制作红头、文号、印章、签发人；用封面/扉页/目次/致谢替换版头版记。
-- **缺项**：没有真实机关要素就停止，改走其他文种，不要“象征性”做一份假公文。
+- **Authority**: current `GB/T 9704` + the issuing agency's detailed rules.
+- **Do not**: produce a red header, document number, seal, or 签发人 without issuing authority; replace the 版头/版记 with a 封面/扉页/目次/致谢.
+- **Missing elements**: without genuine agency elements, stop and switch to another document family; do not “symbolically” fake an official document.

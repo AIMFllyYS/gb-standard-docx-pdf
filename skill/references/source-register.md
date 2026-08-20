@@ -28,6 +28,17 @@ Status checked: **2026-08-18**. Recheck before each formal delivery because stan
 
 - [中华人民共和国著作权法（中国人大网）](https://www.npc.gov.cn/c2/c30834/202011/t20201119_308796.html) — Article 24 includes conditions for specified unlicensed uses such as appropriate quotation: attribution is required, normal use must not be affected, and legitimate interests must not be unreasonably harmed.
 
+## Speech and audio standards (checked 2026-08-20)
+
+Relevant only when an audio readout edition is produced; see [audio-readout.md](audio-readout.md). Verify current status by exact number before citing any entry in a delivery.
+
+- [GB/T 21024—2007 中文语音合成系统通用技术规范](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=12042792E5E0832085615A38B3F2E189) — official national-standard record; current at check. Some third-party aggregators show conflicting status; the official platform controls.
+- GB/T 34145—2017 中文语音合成互联网服务接口规范 — current recommended standard at check; verify via the official platform before citing.
+- GB/T 44144—2024 有声读物 — first national audiobook standard; published 2024-06-29, effective 2024-10-01; verify via the official platform before citing.
+- [GY/T 377—2023 网络视听节目音频响度技术要求和测量方法](https://www.nrta.gov.cn/module/download/downfile.jsp?classid=0&filename=0d2d34338aee43009b442c984de2ee3c.pdf&showname=《网络视听节目音频响度技术要求和测量方法》.pdf) — National Radio and Television Administration text; average loudness −15 LKFS or −24 LKFS (±2 LU), true peak ≤ −1 dBTP.
+- GB/T 37668—2019 信息技术 互联网内容无障碍可访问性技术要求与测试方法 — current at check; relevant when the audio edition serves an accessibility purpose.
+- DAISY (NISO Z39.86) and EPUB 3 Media Overlays — de facto international accessible text+audio formats; not Chinese national standards.
+
 ## Interpretation notes
 
 - Official status pages establish a standard's identity, status, and dates. Use the formal standard text for clause-level implementation.

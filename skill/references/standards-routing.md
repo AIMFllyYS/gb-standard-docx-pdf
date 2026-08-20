@@ -1,5 +1,15 @@
 # Standards routing and authority
 
+Contents:
+
+- Purpose
+- Authority and conflict order
+- Current snapshot
+- Document routes
+- Requirement matrix
+- Standard verification procedure
+- Compliance language
+
 ## Purpose
 
 Use this reference before applying any layout rule. It prevents a common error: treating a rule written for one document family as a universal Chinese-document standard.

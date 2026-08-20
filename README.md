@@ -21,9 +21,11 @@ It provides guidance and helpers for:
 - figure numbering, figure captions, source notes, alternative text, table numbering, and rights evidence;
 - Chinese punctuation and numeral normalization;
 - explicit East Asian/Western font mapping and cross-suite typography control;
+- build toolchain survey and route agreement before generation: Word/WPS desktop, python-docx, Pandoc, XeLaTeX+ctex, Typst, or HTML print engines, chosen with the user rather than assumed;
 - stable OOXML construction, inline images, fixed-width tables, real fields, and section/page setup;
 - Word/WPS target-suite normalization and same-source PDF export;
 - ordinary PDF checks and optional PDF/A routing for long-term preservation;
+- optional audio readout edition (语音/有声版) with TTS engine routing, Chinese readout normalization, and ASR round-trip QA;
 - structural DOCX/PDF preflight, PDF page rendering, contact sheets, and full visual QA.
 
 ## Important scope boundary
@@ -103,14 +105,16 @@ The `.zip` and `.skill` release assets are equivalent ZIP containers. Use the ex
 
 ## Typical production sequence
 
-1. Identify the document class, recipient template, target Word/WPS renderer, archival requirement, and rights boundary.
-2. Check the current status and implementation date of each applicable standard.
-3. Build a composition plan (which of 封面、扉页、目次、前言、致谢、后记 and other blocks apply), plus a requirements matrix, citation ledger, figure ledger, and source/permission register.
-4. Select an explicit style profile. Do not silently combine official-document and poster/report conventions.
-5. Build one source DOCX with named styles, literal font mappings, real fields, inline images, and fixed table geometry.
-6. Normalize in the target office suite and save a new final DOCX.
-7. Export the PDF from that exact normalized DOCX in the same suite.
-8. Run structural preflight, render the PDF, inspect the contact sheet, inspect every page, and compare the DOCX/PDF pair.
+1. Identify the document class, recipient template, target renderer, archival requirement, rights boundary, and whether an audio readout edition is requested.
+2. Survey the available build toolchain (office suites, XeLaTeX/Typst/Pandoc, HTML print engines, DOCX libraries, installed Chinese fonts) and agree on the production route with the user before generating anything.
+3. Check the current status and implementation date of each applicable standard.
+4. Build a composition plan (which of 封面、扉页、目次、前言、致谢、后记 and other blocks apply), plus a requirements matrix, citation ledger, figure ledger, and source/permission register.
+5. Select an explicit style profile. Do not silently combine official-document and poster/report conventions.
+6. Build one source document with named styles, literal font mappings, real fields, inline images, and fixed table geometry.
+7. Normalize in the target office suite and save a new final DOCX; on an agreed PDF-only route, compile from the frozen single source instead.
+8. Export the PDF from that exact normalized DOCX in the same suite.
+9. Run structural preflight, render the PDF, inspect the contact sheet, inspect every page, and compare the DOCX/PDF pair.
+10. When the contract includes it, produce the audio readout edition from the frozen document and run its QA.
 
 ## Included helper scripts
 

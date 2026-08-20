@@ -2,6 +2,15 @@
 
 Read this reference whenever the manuscript uses external ideas, quotations, facts, data, tables, diagrams, screenshots, photographs, maps, or other media.
 
+Contents:
+
+- Citation system
+- Quotations and paraphrases
+- Figure rules
+- Maps and sensitive imagery
+- Tables
+- Figure/table production ledger
+
 ## Citation system
 
 Use the current applicable edition of `GB/T 7714`; at the 2026-08-18 snapshot this is `GB/T 7714—2025`, effective 2026-07-01 and replacing the 2015 edition. Confirm whether the recipient requires sequential numeric or author-year citations. Do not mix systems.

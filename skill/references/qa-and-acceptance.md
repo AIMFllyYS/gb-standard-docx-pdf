@@ -1,5 +1,16 @@
 # QA and acceptance
 
+Contents:
+
+- Evidence layers
+- DOCX structural preflight
+- Citation and rights preflight
+- PDF structural preflight
+- Visual review
+- DOCX/PDF consistency
+- Revision loop
+- Final acceptance gate
+
 ## Evidence layers
 
 Keep these layers separate:

@@ -1,5 +1,17 @@
 # Typography and layout
 
+Contents:
+
+- First principle
+- Profile selection
+- Font handling
+- Paragraph and pagination controls
+- Page geometry
+- Heading and numbering hierarchy
+- Figures and tables
+- Color and accessibility
+- Layout red flags
+
 ## First principle
 
 There is no universal national rule saying that every Chinese thesis/report must use a particular combination such as `宋体、小四、1.5 倍行距`. Exact academic typography usually comes from the recipient's current template. Record the source of every layout value.

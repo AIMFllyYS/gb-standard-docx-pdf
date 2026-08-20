@@ -1,5 +1,19 @@
 # Manuscript structure and editorial normalization
 
+Contents:
+
+- Preserve meaning, expose structure
+- Composition plan
+- Choose the document family
+- 选件矩阵
+- Family notes
+- Heading and numbering system
+- Punctuation
+- Numerals, dates, units, and symbols
+- Lists, quotations, notes, and equations
+- Cross-reference integrity
+- Language quality
+
 ## Preserve meaning, expose structure
 
 Packaging is not permission to rewrite the author's argument. Correct clear typographic/editorial defects, but surface substantive ambiguity, unsupported claims, missing sections, or inconsistent data for resolution. Maintain a change ledger when edits exceed mechanical normalization.

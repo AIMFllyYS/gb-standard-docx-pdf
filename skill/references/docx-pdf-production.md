@@ -1,5 +1,14 @@
 # DOCX/PDF production and compatibility
 
+Contents:
+
+- One-source invariant
+- DOCX construction
+- Target-renderer normalization
+- PDF output
+- Compatibility failure patterns
+- Renderer evidence boundary
+
 ## One-source invariant
 
 Use this chain:

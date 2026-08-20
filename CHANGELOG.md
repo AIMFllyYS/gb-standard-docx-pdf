@@ -2,6 +2,17 @@
 
 All notable changes to this skill are documented here.
 
+## [0.2.0] — 2026-08-20
+
+Toolchain-selection and audio-edition release on the no-shell line.
+
+- Added `skill/references/toolchain-selection.md`: environment survey, the ask-the-user-first decision workflow, a route matrix (Word/WPS, python-docx, Pandoc, XeLaTeX+ctex, Typst, HTML print, LibreOffice headless, COM automation), and per-route one-source invariants.
+- Added `skill/references/audio-readout.md` for the optional 语音/有声版 derivative: DOCX reading-order extraction, Chinese readout normalization (多音字、数字读法、停顿), TTS engine routing with licensing notes, applicable speech/audio standards, loudness targets, and ASR round-trip QA.
+- `SKILL.md` workflow now includes an explicit build-toolchain survey-and-agreement step before generation and an optional audio-edition step before delivery; added two non-negotiable rules and two stop conditions for both.
+- Standardized `component-catalog.md` prose to the English-with-Chinese-terms convention used by the other references.
+- Added tables of contents to reference files longer than 100 lines, per skill authoring best practice.
+- Added speech/audio standard entries to the source register; updated the description and README.
+
 ## [0.1.2] — 2026-08-19
 
 Composition-catalog release on the no-shell line.
